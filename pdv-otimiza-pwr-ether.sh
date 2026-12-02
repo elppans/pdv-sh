@@ -28,6 +28,10 @@ echo ">>> Desativando economia de energia do PCIe (Ethernet)..."
 # Adiciona parâmetro ao GRUB
 sudo sed -i 's/GRUB_CMDLINE_LINUX_DEFAULT="/GRUB_CMDLINE_LINUX_DEFAULT="pcie_aspm=off /' /etc/default/grub
 sudo update-grub
+# Verificar se a opção está realmente sendo usada:
+# grep -o 'pcie_aspm=[^ ]*' /proc/cmdline # Verificar se o sistema iniciou com a opção
+# grep 'pcie_aspm' /boot/grub/grub.cfg # Verificar se a configuração foi gravada no boot legacy
+# grep 'pcie_aspm' /boot/efi/EFI/ubuntu/grub.cfg # Verificar se a configuração foi gravada no boot EFI
 
 echo ">>> Desativando Wake-on-LAN em todas interfaces Ethernet..."
 for iface in $(ls /sys/class/net | grep -E '^eth|^en'); do
